@@ -1,0 +1,44 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:ClearDrive.Ui;assembly=ClearDrive"
+        Title="ClearDrive" Width="1260" Height="820" MinWidth="1020" MinHeight="690" WindowStartupLocation="CenterScreen" Background="{DynamicResource Side}" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" FontFamily="{StaticResource Body}" FontSize="13.5" Foreground="{DynamicResource Ink}">
+  <WindowChrome.WindowChrome><WindowChrome CaptionHeight="40" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0,0,0,1" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
+  <Grid x:Name="Frame">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <DockPanel Margin="12,18,12,14">
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,0,0,22"><c:Mark Width="22" Height="22" Margin="0,0,10,0"/><TextBlock Text="ClearDrive" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+      <StackPanel DockPanel.Dock="Bottom">
+        <Border x:Name="AdminNote" Background="{DynamicResource WarnSoft}" CornerRadius="8" Padding="12,10" Margin="0,0,0,12" Visibility="Collapsed"><StackPanel><TextBlock Text="Without admin rights, some things can't be read or changed." TextWrapping="Wrap" FontSize="12.5" Foreground="{DynamicResource Warn}"/><Button x:Name="Elevate" Style="{StaticResource Link}" Content="Restart as admin" HorizontalAlignment="Left" Margin="-8,4,0,-4"/></StackPanel></Border>
+        <TextBlock x:Name="SideFree" Margin="10,0" FontWeight="SemiBold"/><ProgressBar x:Name="SideBar" Margin="10,8,10,6" Maximum="1"/><TextBlock x:Name="SideOf" Style="{StaticResource Sub}" FontSize="12.5" Margin="10,0"/>
+        <DockPanel Margin="4,12,4,0"><Button x:Name="ThemeBtn" DockPanel.Dock="Right" Style="{StaticResource IconBtn}" Content="&#xE793;" ToolTip="Switch between light and dark" AutomationProperties.Name="Switch theme"/><Button x:Name="Rescan" Style="{StaticResource Link}" Content="Scan again" HorizontalAlignment="Left"/></DockPanel>
+      </StackPanel>
+      <StackPanel x:Name="NavList">
+        <RadioButton x:Name="NavOverview" Style="{StaticResource Nav}" Tag="&#xE80F;" Content="Overview" IsChecked="True"/>
+        <RadioButton x:Name="NavCleanup" Style="{StaticResource Nav}" Tag="&#xEA99;" Content="Cleanup"/>
+        <RadioButton x:Name="NavApps" Style="{StaticResource Nav}" Tag="&#xE71D;" Content="Apps"/>
+        <RadioButton x:Name="NavFiles" Style="{StaticResource Nav}" Tag="&#xE8A5;" Content="Files"/>
+        <RadioButton x:Name="NavGrowth" Style="{StaticResource Nav}" Tag="&#xE9D2;" Content="What changed"/>
+        <RadioButton x:Name="NavMove" Style="{StaticResource Nav}" Tag="&#xE8AB;" Content="Move"/>
+        <RadioButton x:Name="NavStartup" Style="{StaticResource Nav}" Tag="&#xE7E8;" Content="Startup"/>
+        <RadioButton x:Name="NavMap" Style="{StaticResource Nav}" Tag="&#xF246;" Content="Disk map"/>
+        <RadioButton x:Name="NavDrives" Style="{StaticResource Nav}" Tag="&#xEDA2;" Content="Drives"/>
+        <RadioButton x:Name="NavSpace" Style="{StaticResource Nav}" Tag="&#xE770;" Content="Windows space"/>
+      </StackPanel>
+    </DockPanel>
+    <Border Grid.Column="1" Background="{DynamicResource Bg}" CornerRadius="14,0,0,0" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0"><Grid x:Name="Host" Margin="32,40,32,0"/></Border>
+    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,4,0"><Button x:Name="Min" Style="{StaticResource CapBtn}" Content="&#xE921;" AutomationProperties.Name="Minimize"/><Button x:Name="Max" Style="{StaticResource CapBtn}" Content="&#xE922;" AutomationProperties.Name="Maximize"/><Button x:Name="Close" Style="{StaticResource CapBtn}" Content="&#xE8BB;" AutomationProperties.Name="Close"/></StackPanel>
+    <Border x:Name="Toast" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,92" Background="{DynamicResource Ink}" CornerRadius="10" Padding="18,12" Visibility="Collapsed" MaxWidth="640"><TextBlock x:Name="ToastText" Foreground="{DynamicResource Card}" TextWrapping="Wrap"/></Border>
+    <Grid x:Name="Veil" Grid.ColumnSpan="2" Background="#8C0A0E13" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+      <Border Background="{DynamicResource Card}" CornerRadius="16" Width="600" MaxHeight="620" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="28,24">
+        <DockPanel>
+          <TextBlock x:Name="DTitle" DockPanel.Dock="Top" Style="{StaticResource H2}" FontSize="21" TextWrapping="Wrap"/>
+          <TextBlock x:Name="DText" DockPanel.Dock="Top" Style="{StaticResource Sub}" FontSize="14" LineHeight="21" Margin="0,8,0,0"/>
+          <StackPanel DockPanel.Dock="Bottom">
+            <CheckBox x:Name="DOption" Margin="0,16,0,0"/>
+            <ProgressBar x:Name="DBar" Margin="0,20,0,0" Maximum="1"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0"><Button x:Name="DNo" Style="{StaticResource Quiet}" Content="Cancel" IsCancel="True"/><Button x:Name="DYes" Margin="10,0,0,0" Style="{StaticResource Primary}"/></StackPanel>
+          </StackPanel>
+          <ScrollViewer x:Name="DScroll" VerticalScrollBarVisibility="Auto" Margin="0,16,-10,0" Padding="0,0,14,0"><ItemsControl x:Name="DList" Focusable="False"/></ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

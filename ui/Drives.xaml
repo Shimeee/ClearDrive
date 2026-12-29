@@ -1,0 +1,11 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,-20,0" Padding="0,0,20,0">
+  <StackPanel Margin="0,0,0,28">
+    <TextBlock Style="{StaticResource H1}" Text="Drives"/><TextBlock x:Name="Info" Style="{StaticResource Sub}" Margin="0,4,0,0"/>
+    <Border Style="{StaticResource Panel}" Padding="22,18" Margin="0,16,0,0"><StackPanel>
+      <DockPanel><CheckBox x:Name="Alert" DockPanel.Dock="Right" Style="{StaticResource Switch}" VerticalAlignment="Top" Margin="20,3,0,0" AutomationProperties.Name="Warn me when drive C runs low"/>
+        <StackPanel><TextBlock Style="{StaticResource H2}" Text="Warn me when drive C runs low"/><TextBlock x:Name="AlertText" Style="{StaticResource Sub}" Margin="0,3,0,0"/></StackPanel></DockPanel>
+      <StackPanel x:Name="AlertMore" Orientation="Horizontal" Margin="0,14,0,0"><TextBlock Text="Warn below" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="0,0,12,0"/><StackPanel x:Name="Limits" Orientation="Horizontal"/><Button x:Name="Example" Style="{StaticResource Link}" Content="Show me an example"/></StackPanel>
+    </StackPanel></Border>
+    <StackPanel x:Name="Cards"/>
+  </StackPanel>
+</ScrollViewer>

@@ -1,0 +1,14 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:ClearDrive.Ui;assembly=ClearDrive" VerticalScrollBarVisibility="Auto" Focusable="False" Margin="0,0,-20,0" Padding="0,0,20,0">
+  <StackPanel Margin="0,0,0,28">
+    <TextBlock x:Name="Head" Style="{StaticResource H1}" FontSize="38" Text="Reading your drive"/>
+    <TextBlock x:Name="SubHead" Style="{StaticResource Sub}" FontSize="15" LineHeight="22" Margin="0,4,0,0"/>
+    <c:Strip x:Name="Strip" Height="64" Margin="0,24,0,0"/>
+    <UniformGrid x:Name="Legend" Rows="1" Margin="0,16,0,0"/>
+    <Grid Margin="0,32,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Panel}" Padding="8,18,8,10"><StackPanel>
+        <DockPanel Margin="14,0,14,10"><Button x:Name="GoClean" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Review and clear" IsEnabled="False" VerticalAlignment="Top"/><StackPanel><TextBlock x:Name="SafeHead" Style="{StaticResource H2}" Text="Looking for things to clear"/><TextBlock x:Name="SafeSub" Style="{StaticResource Sub}" Margin="0,3,12,0"/></StackPanel></DockPanel>
+        <StackPanel x:Name="TopRules"/></StackPanel></Border>
+      <Border Grid.Column="2" Style="{StaticResource Panel}" Padding="8,18,8,10" VerticalAlignment="Top"><StackPanel><TextBlock Style="{StaticResource H2}" Text="Worth a look" Margin="14,0,14,10"/><StackPanel x:Name="Tips"/></StackPanel></Border>
+    </Grid>
+  </StackPanel>
+</ScrollViewer>
